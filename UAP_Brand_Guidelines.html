@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UAP — Brand Guidelines</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --core-dark: #0B1120;
+    --core-surface: #111827;
+    --core-elevated: #1A2332;
+    --core-border: #2A3544;
+    --text-primary: #F1F5F9;
+    --text-secondary: #94A3B8;
+    --text-muted: #64748B;
+    --gateway-blue: #3B82F6;
+    --gateway-blue-dim: #2563EB;
+    --gateway-blue-glow: rgba(59, 130, 246, 0.15);
+    --signal-cyan: #22D3EE;
+    --signal-emerald: #34D399;
+    --signal-amber: #FBBF24;
+    --signal-rose: #FB7185;
+    --accent-gradient: linear-gradient(135deg, #3B82F6, #22D3EE);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--core-dark);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse 800px 600px at 30% 20%, rgba(59, 130, 246, 0.08), transparent),
+      radial-gradient(ellipse 600px 400px at 70% 80%, rgba(34, 211, 153, 0.05), transparent);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gateway-blue);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 32px;
+    animation: fadeInUp 0.8s ease;
+  }
+
+  .hero h1 {
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 700;
+    letter-spacing: -2px;
+    text-align: center;
+    line-height: 1;
+    margin-bottom: 16px;
+    animation: fadeInUp 0.8s ease 0.1s both;
+  }
+
+  .hero h1 span {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 20px;
+    color: var(--text-secondary);
+    font-weight: 300;
+    text-align: center;
+    max-width: 560px;
+    animation: fadeInUp 0.8s ease 0.2s both;
+  }
+
+  .hero-style-name {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 48px;
+    animation: fadeInUp 0.8s ease 0.3s both;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Sections */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gateway-blue);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+
+  .section-desc {
+    font-size: 16px;
+    color: var(--text-secondary);
+    max-width: 640px;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  /* Divider */
+  .divider {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+    height: 1px;
+    background: var(--core-border);
+  }
+
+  /* Logo Concepts */
+  .logo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .logo-card {
+    background: var(--core-surface);
+    border: 1px solid var(--core-border);
+    border-radius: 16px;
+    padding: 48px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: border-color 0.3s;
+  }
+
+  .logo-card:hover { border-color: var(--gateway-blue); }
+
+  .logo-symbol {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 24px;
+  }
+
+  .logo-card h3 { font-size: 18px; margin-bottom: 8px; font-weight: 500; }
+  .logo-card p { font-size: 14px; color: var(--text-secondary); font-weight: 300; }
+
+  /* Color Palette */
+  .palette-section { margin-bottom: 40px; }
+  .palette-section h3 {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 16px;
+    color: var(--text-secondary);
+  }
+
+  .color-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .color-chip {
+    width: 140px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--core-border);
+    transition: transform 0.2s;
+    cursor: pointer;
+  }
+
+  .color-chip:hover { transform: translateY(-4px); }
+
+  .color-swatch {
+    height: 80px;
+    position: relative;
+  }
+
+  .color-info {
+    background: var(--core-surface);
+    padding: 10px 12px;
+  }
+
+  .color-name {
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+
+  .color-hex {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* Typography */
+  .type-specimen {
+    background: var(--core-surface);
+    border: 1px solid var(--core-border);
+    border-radius: 16px;
+    padding: 40px;
+    margin-bottom: 24px;
+  }
+
+  .type-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .type-display {
+    font-family: 'Outfit', sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+
+  .type-mono {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--signal-cyan);
+  }
+
+  .type-body-sample {
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 560px;
+    margin-top: 20px;
+  }
+
+  .type-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  /* Voice & Tone */
+  .voice-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .voice-card {
+    background: var(--core-surface);
+    border: 1px solid var(--core-border);
+    border-radius: 12px;
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .voice-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+  }
+
+  .voice-card:nth-child(1)::before { background: var(--gateway-blue); }
+  .voice-card:nth-child(2)::before { background: var(--signal-cyan); }
+  .voice-card:nth-child(3)::before { background: var(--signal-emerald); }
+  .voice-card:nth-child(4)::before { background: var(--signal-amber); }
+
+  .voice-card h3 { font-size: 16px; font-weight: 500; margin-bottom: 8px; }
+  .voice-card p { font-size: 14px; color: var(--text-secondary); font-weight: 300; line-height: 1.6; }
+
+  /* UI Component Preview */
+  .ui-preview {
+    background: var(--core-surface);
+    border: 1px solid var(--core-border);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 24px;
+  }
+
+  .ui-preview-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  /* Routing metadata card */
+  .routing-card {
+    background: var(--core-dark);
+    border: 1px solid var(--core-border);
+    border-radius: 12px;
+    padding: 20px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .routing-key { color: var(--signal-cyan); }
+  .routing-string { color: var(--signal-emerald); }
+  .routing-number { color: var(--signal-amber); }
+  .routing-bracket { color: var(--text-muted); }
+
+  /* Buttons preview */
+  .button-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn {
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 24px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.2px;
+  }
+
+  .btn-primary {
+    background: var(--gateway-blue);
+    color: white;
+  }
+  .btn-primary:hover { background: var(--gateway-blue-dim); transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--core-border);
+  }
+  .btn-outline:hover { border-color: var(--gateway-blue); color: var(--gateway-blue); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--gateway-blue);
+  }
+  .btn-ghost:hover { background: var(--gateway-blue-glow); }
+
+  /* Status badges */
+  .badge-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+
+  .badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 100px;
+    letter-spacing: 0.5px;
+  }
+
+  .badge-healthy { background: rgba(52, 211, 153, 0.12); color: var(--signal-emerald); border: 1px solid rgba(52, 211, 153, 0.25); }
+  .badge-warning { background: rgba(251, 191, 36, 0.12); color: var(--signal-amber); border: 1px solid rgba(251, 191, 36, 0.25); }
+  .badge-error { background: rgba(251, 113, 133, 0.12); color: var(--signal-rose); border: 1px solid rgba(251, 113, 133, 0.25); }
+  .badge-info { background: rgba(59, 130, 246, 0.12); color: var(--gateway-blue); border: 1px solid rgba(59, 130, 246, 0.25); }
+
+  /* Do / Don't */
+  .do-dont-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .do-card, .dont-card {
+    border-radius: 12px;
+    padding: 24px;
+    border: 1px solid;
+  }
+
+  .do-card {
+    background: rgba(52, 211, 153, 0.04);
+    border-color: rgba(52, 211, 153, 0.2);
+  }
+
+  .dont-card {
+    background: rgba(251, 113, 133, 0.04);
+    border-color: rgba(251, 113, 133, 0.2);
+  }
+
+  .do-card h4 { color: var(--signal-emerald); font-size: 13px; font-weight: 600; margin-bottom: 12px; font-family: 'IBM Plex Mono', monospace; letter-spacing: 1px; }
+  .dont-card h4 { color: var(--signal-rose); font-size: 13px; font-weight: 600; margin-bottom: 12px; font-family: 'IBM Plex Mono', monospace; letter-spacing: 1px; }
+
+  .do-card li, .dont-card li {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    list-style: none;
+    font-weight: 300;
+  }
+
+  /* Rationale box */
+  .rationale {
+    background: var(--core-elevated);
+    border-left: 3px solid var(--gateway-blue);
+    border-radius: 0 12px 12px 0;
+    padding: 24px 28px;
+    margin: 40px 0;
+  }
+
+  .rationale h4 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gateway-blue);
+    margin-bottom: 8px;
+  }
+
+  .rationale p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 60px 40px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  @media (max-width: 768px) {
+    .type-row, .do-dont-grid { grid-template-columns: 1fr; }
+    .color-row { justify-content: center; }
+    section { padding: 60px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Brand Guidelines v1.0</div>
+  <h1><span>UAP</span></h1>
+  <p class="hero-sub">Brand identity for the infrastructure layer of the autonomous economy.</p>
+  <p class="hero-style-name">Style Direction: "The Gateway Layer"</p>
+</div>
+
+<div class="divider"></div>
+
+<!-- PHILOSOPHY -->
+<section>
+  <div class="section-label">01 — Philosophy</div>
+  <div class="section-title">Why "The Gateway Layer"</div>
+  <div class="section-desc">
+    UAP is a bridge — between agents and the real world, between crypto and fiat, between providers and consumers. The brand should communicate structural trust and quiet confidence, like the best infrastructure: invisible when it works, indispensable once you've used it.
+  </div>
+
+  <div class="rationale">
+    <h4>Design Rationale</h4>
+    <p>
+      Each of your original three directions captured a real facet of UAP — technical utility, intelligent routing, open ecosystem — but isolated it. "The Gateway Layer" synthesizes all three. It borrows the technical credibility of monospace code from Style 1, the dynamic data-flow energy of Style 2's gradients (but restrains them), and the ecosystem openness of Style 3's multi-provider thinking (but maps it to status semantics, not arbitrary category colors). The result feels like Stripe or Cloudflare: infrastructure you trust with real money.
+    </p>
+  </div>
+
+  <div class="voice-grid">
+    <div class="voice-card">
+      <h3>Precise</h3>
+      <p>Every word earns its place. We say "pay-per-call" not "flexible pricing." We show latency in p95, not "fast."</p>
+    </div>
+    <div class="voice-card">
+      <h3>Structural</h3>
+      <p>We talk about layers, schemas, and routing — not magic. Developers trust systems they can reason about.</p>
+    </div>
+    <div class="voice-card">
+      <h3>Open</h3>
+      <p>Transparent benchmarks, public manifests, permissionless access. The brand reflects the protocol's values.</p>
+    </div>
+    <div class="voice-card">
+      <h3>Grounded</h3>
+      <p>We connect agents to the real world — postcards, SMS, stock data. The brand stays rooted, never hype-driven.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- LOGO CONCEPTS -->
+<section>
+  <div class="section-label">02 — Logo Concepts</div>
+  <div class="section-title">Symbolism</div>
+  <div class="section-desc">
+    Three conceptual directions for the logomark, each rooted in UAP's core metaphors: gateway, routing, and unified schema.
+  </div>
+
+  <div class="logo-grid">
+    <div class="logo-card">
+      <svg class="logo-symbol" viewBox="0 0 80 80" fill="none">
+        <!-- Gateway: two vertical bars with a connecting horizontal bridge -->
+        <rect x="12" y="16" width="6" height="48" rx="3" fill="#3B82F6"/>
+        <rect x="62" y="16" width="6" height="48" rx="3" fill="#3B82F6"/>
+        <rect x="18" y="36" width="44" height="6" rx="3" fill="#22D3EE"/>
+        <circle cx="40" cy="39" r="4" fill="#0B1120"/>
+        <circle cx="40" cy="39" r="2" fill="#22D3EE"/>
+      </svg>
+      <h3>The Gateway</h3>
+      <p>Two pillars bridged by a data channel. Represents the connection between agents and real-world services, with a signal node at the center.</p>
+    </div>
+    <div class="logo-card">
+      <svg class="logo-symbol" viewBox="0 0 80 80" fill="none">
+        <!-- Router: node with three outgoing paths -->
+        <circle cx="40" cy="40" r="8" fill="#3B82F6"/>
+        <circle cx="40" cy="40" r="4" fill="#0B1120"/>
+        <line x1="48" y1="40" x2="68" y2="24" stroke="#22D3EE" stroke-width="3" stroke-linecap="round"/>
+        <line x1="48" y1="40" x2="68" y2="40" stroke="#34D399" stroke-width="3" stroke-linecap="round"/>
+        <line x1="48" y1="40" x2="68" y2="56" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="40" x2="12" y2="40" stroke="#3B82F6" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="68" cy="24" r="3" fill="#22D3EE"/>
+        <circle cx="68" cy="40" r="3" fill="#34D399"/>
+        <circle cx="68" cy="56" r="3" fill="#FBBF24"/>
+      </svg>
+      <h3>The Router</h3>
+      <p>A single input fans out to multiple connectors. Represents intelligent routing — one call, best-fit provider selection.</p>
+    </div>
+    <div class="logo-card">
+      <svg class="logo-symbol" viewBox="0 0 80 80" fill="none">
+        <!-- Unified Schema: layered brackets -->
+        <path d="M20 20 L32 20 L32 26 L26 26 L26 54 L32 54 L32 60 L20 60 Z" fill="#3B82F6" opacity="0.4"/>
+        <path d="M24 24 L36 24 L36 30 L30 30 L30 50 L36 50 L36 56 L24 56 Z" fill="#3B82F6" opacity="0.7"/>
+        <path d="M28 28 L40 28 L40 34 L34 34 L34 46 L40 46 L40 52 L28 52 Z" fill="#3B82F6"/>
+        <path d="M60 20 L48 20 L48 26 L54 26 L54 54 L48 54 L48 60 L60 60 Z" fill="#22D3EE" opacity="0.4"/>
+        <path d="M56 24 L44 24 L44 30 L50 30 L50 50 L44 50 L44 56 L56 56 Z" fill="#22D3EE" opacity="0.7"/>
+        <path d="M52 28 L40 28 L40 34 L46 34 L46 46 L40 46 L40 52 L52 52 Z" fill="#22D3EE"/>
+      </svg>
+      <h3>The Schema</h3>
+      <p>Nested brackets converging to a unified center. Represents schema normalization — many formats, one output.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COLOR PALETTE -->
+<section>
+  <div class="section-label">03 — Color System</div>
+  <div class="section-title">Palette</div>
+  <div class="section-desc">
+    A dark, trust-first palette with semantic signal colors. The base is deep navy — calm, professional, code-editor-native. Signal colors carry meaning, never decoration.
+  </div>
+
+  <div class="palette-section">
+    <h3>Core</h3>
+    <div class="color-row">
+      <div class="color-chip">
+        <div class="color-swatch" style="background: #0B1120;"></div>
+        <div class="color-info"><div class="color-name">Dark</div><div class="color-hex">#0B1120</div></div>
+      </div>
+      <div class="color-chip">
+        <div class="color-swatch" style="background: #111827;"></div>
+        <div class="color-info"><div class="color-name">Surface</div><div class="color-hex">#111827</div></div>
+      </div>
+      <div class="color-chip">
+        <div class="color-swatch" style="background: #1A2332;"></div>
+        <div class="color-info"><div class="color-name">Elevated</div><div class="color-hex">#1A2332</div></div>
+      </div>
+      <div class="color-chip">
+        <div class="color-swatch" style="background: #2A3544;"></div>
+        <div class="color-info"><div class="color-name">Border</div><div class="color-hex">#2A3544</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="palette-section">
+    <h3>Primary — Gateway Blue</h3>
+    <div class="color-row">
+      <div class="color-chip">
+        <div class="color-swatch" style="background: #3B82F6;"></div>
+        <div class="color-info"><div class="color-name">Blue 500</div><div class="color-hex">#3B82F6</div></div>
+      </div>
+      <div class="color-chip">
+        <div class="color-swatch" style="background: #2563EB;"></div>
+        <div class="color-info"><div class="color-name">Blue 600</div><div class="color-hex">#2563EB</div></div>
+      </div>
+      <div class="color-chip">
+        <div class="color-swatch" style="background: #1D4ED8;"></div>
+        <div class="color-info"><div class="color-name">Blue 700</div><div class="color-hex">#1D4ED8</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="palette-section">
+    <h3>Signals — Semantic Only</h3>
+    <div class="color-row">
+      <div class="color-chip">
+        <div class="color-swatch" style="background: #22D3EE;"></div>
+        <div class="color-info"><div class="color-name">Cyan</div><div class="color-hex">#22D3EE</div></div>
+      </div>
+      <div class="color-chip">
+        <div class="color-swatch" style="background: #34D399;"></div>
+        <div class="color-info"><div class="color-name">Emerald</div><div class="color-hex">#34D399</div></div>
+      </div>
+      <div class="color-chip">
+        <div class="color-swatch" style="background: #FBBF24;"></div>
+        <div class="color-info"><div class="color-name">Amber</div><div class="color-hex">#FBBF24</div></div>
+      </div>
+      <div class="color-chip">
+        <div class="color-swatch" style="background: #FB7185;"></div>
+        <div class="color-info"><div class="color-name">Rose</div><div class="color-hex">#FB7185</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rationale">
+    <h4>Color Logic</h4>
+    <p>
+      Signal colors are never decorative — they always carry operational meaning. Cyan = data/routing/schema keys. Emerald = healthy/success/active. Amber = warnings/latency/pending. Rose = errors/failures/critical. This mirrors the routing_metadata and partner dashboard patterns from the protocol itself, ensuring visual consistency between brand and product.
+    </p>
+  </div>
+
+  <div class="palette-section">
+    <h3>Light Mode (Documentation & Print)</h3>
+    <div class="color-row">
+      <div class="color-chip">
+        <div class="color-swatch" style="background: #FFFFFF; border-bottom: 1px solid #E2E8F0;"></div>
+        <div class="color-info"><div class="color-name">White</div><div class="color-hex">#FFFFFF</div></div>
+      </div>
+      <div class="color-chip">
+        <div class="color-swatch" style="background: #F8FAFC; border-bottom: 1px solid #E2E8F0;"></div>
+        <div class="color-info"><div class="color-name">Slate 50</div><div class="color-hex">#F8FAFC</div></div>
+      </div>
+      <div class="color-chip">
+        <div class="color-swatch" style="background: #0F172A;"></div>
+        <div class="color-info"><div class="color-name">Slate 900</div><div class="color-hex">#0F172A</div></div>
+      </div>
+      <div class="color-chip">
+        <div class="color-swatch" style="background: #3B82F6;"></div>
+        <div class="color-info"><div class="color-name">Blue 500</div><div class="color-hex">#3B82F6</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TYPOGRAPHY -->
+<section>
+  <div class="section-label">04 — Typography</div>
+  <div class="section-title">Type System</div>
+  <div class="section-desc">
+    Two fonts, clear roles. Outfit for human communication, IBM Plex Mono for machine communication. The pairing bridges the protocol's dual nature — built for developers, speaking to agents.
+  </div>
+
+  <div class="type-row">
+    <div class="type-specimen">
+      <div class="type-label">Display & Body — Outfit</div>
+      <div class="type-display">Unified Agent Protocol</div>
+      <p class="type-body-sample">
+        UAP normalizes third-party services into a single JSON request format. Every interaction follows the same pattern: specify the tool, provide parameters, attach payment.
+      </p>
+    </div>
+    <div class="type-specimen">
+      <div class="type-label">Code, Data & Labels — IBM Plex Mono</div>
+      <div class="type-mono">routing_metadata</div>
+      <div class="type-mono" style="font-size: 16px; margin-top: 8px; color: var(--text-secondary);">real_estate/listings</div>
+      <div class="type-mono" style="font-size: 13px; margin-top: 8px; color: var(--text-muted);">p95: 142ms · uptime: 99.7%</div>
+      <p class="type-body-sample" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px;">
+        GET /api/execute?tool=geocode&address=1600+Amphitheatre+Parkway
+      </p>
+    </div>
+  </div>
+
+  <div class="rationale">
+    <h4>Why This Pairing</h4>
+    <p>
+      Outfit is a geometric sans-serif with distinctive character — rounded enough to feel approachable but structured enough for infrastructure. It avoids the overused Inter/Geist territory (Style 2) without going as niche as JetBrains Mono headers (Style 1). IBM Plex Mono carries instant developer credibility and pairs beautifully with Outfit's geometry. For documentation and long-form, use Outfit at 300/400 weight. For marketing headlines, use 600/700.
+    </p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- UI COMPONENTS -->
+<section>
+  <div class="section-label">05 — UI Components</div>
+  <div class="section-title">Component Language</div>
+  <div class="section-desc">
+    UI components are designed around the protocol's data structures. The routing_metadata block, status badges, and capability taxonomy drive the visual system.
+  </div>
+
+  <div class="ui-preview">
+    <div class="ui-preview-label">Routing Metadata Card</div>
+    <div class="routing-card">
+      <span class="routing-bracket">{</span><br>
+      &nbsp;&nbsp;<span class="routing-key">"served_by"</span>: <span class="routing-string">"connector_redfin_v2"</span>,<br>
+      &nbsp;&nbsp;<span class="routing-key">"capability"</span>: <span class="routing-string">"real_estate/listings"</span>,<br>
+      &nbsp;&nbsp;<span class="routing-key">"latency_ms"</span>: <span class="routing-number">142</span>,<br>
+      &nbsp;&nbsp;<span class="routing-key">"alternatives"</span>: <span class="routing-bracket">[</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="routing-bracket">{</span> <span class="routing-key">"id"</span>: <span class="routing-string">"connector_zillow_v1"</span>, <span class="routing-key">"price"</span>: <span class="routing-number">0.004</span> <span class="routing-bracket">}</span><br>
+      &nbsp;&nbsp;<span class="routing-bracket">]</span><br>
+      <span class="routing-bracket">}</span>
+    </div>
+  </div>
+
+  <div class="ui-preview">
+    <div class="ui-preview-label">Buttons</div>
+    <div class="button-row">
+      <button class="btn btn-primary">Connect Wallet</button>
+      <button class="btn btn-outline">View Documentation</button>
+      <button class="btn btn-ghost">Explore Capabilities →</button>
+    </div>
+  </div>
+
+  <div class="ui-preview">
+    <div class="ui-preview-label">Status Badges</div>
+    <div class="badge-row">
+      <span class="badge badge-healthy">● Healthy</span>
+      <span class="badge badge-info">● Routing</span>
+      <span class="badge badge-warning">● Degraded</span>
+      <span class="badge badge-error">● Offline</span>
+    </div>
+    <div class="badge-row" style="margin-top: 12px;">
+      <span class="badge badge-info">Capability: data/geocoding</span>
+      <span class="badge badge-healthy">BYOC Certified</span>
+      <span class="badge badge-warning">p95: 380ms</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- IMAGERY -->
+<section>
+  <div class="section-label">06 — Imagery & Visuals</div>
+  <div class="section-title">Visual Language</div>
+  <div class="section-desc">
+    No abstract 3D blobs. No isometric illustrations. UAP's visuals should come from the product itself — real API responses, live dashboard screenshots, and architectural diagrams.
+  </div>
+
+  <div class="do-dont-grid">
+    <div class="do-card">
+      <h4>✓ DO</h4>
+      <ul>
+        <li>Show real API response structures with syntax highlighting</li>
+        <li>Use architectural diagrams showing the Capability/Connector model</li>
+        <li>Screenshot the partner dashboard with real metrics</li>
+        <li>Display routing decision flows as clean flowcharts</li>
+        <li>Use subtle gradient backgrounds (Blue → Cyan at low opacity)</li>
+      </ul>
+    </div>
+    <div class="dont-card">
+      <h4>✗ DON'T</h4>
+      <ul>
+        <li>Use abstract 3D renders or AI-generated "futuristic" imagery</li>
+        <li>Show robots, glowing brains, or humanoid AI illustrations</li>
+        <li>Use stock photography of people at computers</li>
+        <li>Apply heavy gradients or neon effects to backgrounds</li>
+        <li>Use isometric block illustrations (too "marketplace")</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- GRADIENT USAGE -->
+<section>
+  <div class="section-label">07 — Gradient Usage</div>
+  <div class="section-title">The Gateway Gradient</div>
+  <div class="section-desc">
+    One primary gradient: Blue → Cyan (135°). Used sparingly for the logo, primary CTAs, and hero accents. Never as full-page backgrounds. It represents the flow of data through the gateway.
+  </div>
+
+  <div style="height: 120px; border-radius: 16px; background: linear-gradient(135deg, #3B82F6, #22D3EE); display: flex; align-items: center; justify-content: center; margin-bottom: 24px;">
+    <span style="font-size: 24px; font-weight: 600; letter-spacing: -0.5px;">Primary Gradient — 135°</span>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;">
+    <div style="height: 80px; border-radius: 12px; background: linear-gradient(135deg, #3B82F6, #22D3EE); opacity: 0.15; display: flex; align-items: center; justify-content: center;">
+      <span style="color: var(--text-primary); font-size: 13px; font-family: 'IBM Plex Mono', monospace;">15% — Backgrounds</span>
+    </div>
+    <div style="height: 80px; border-radius: 12px; background: linear-gradient(135deg, #3B82F6, #22D3EE); opacity: 0.4; display: flex; align-items: center; justify-content: center;">
+      <span style="color: var(--text-primary); font-size: 13px; font-family: 'IBM Plex Mono', monospace;">40% — Borders</span>
+    </div>
+    <div style="height: 80px; border-radius: 12px; background: linear-gradient(135deg, #3B82F6, #22D3EE); display: flex; align-items: center; justify-content: center;">
+      <span style="font-size: 13px; font-family: 'IBM Plex Mono', monospace;">100% — Logo & CTA</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- APPLICATION -->
+<section>
+  <div class="section-label">08 — Application</div>
+  <div class="section-title">Where It Lives</div>
+  <div class="section-desc">
+    How the brand system maps to UAP's actual surfaces: the developer docs, the partner dashboard, the marketing site, and the machine-readable manifests.
+  </div>
+
+  <div class="voice-grid">
+    <div class="voice-card">
+      <h3>Developer Docs</h3>
+      <p>Light mode default. Outfit 400 body, Plex Mono for code blocks. Minimal Blue accents. Focus on readability and scannability.</p>
+    </div>
+    <div class="voice-card">
+      <h3>Marketing Site</h3>
+      <p>Dark mode. Outfit 600/700 display type. Gateway gradient hero. Real API response previews as social proof, not abstract illustrations.</p>
+    </div>
+    <div class="voice-card">
+      <h3>Partner Dashboard</h3>
+      <p>Dark mode. Data-dense with Plex Mono metrics. Emerald/Amber/Rose for health indicators. Charts in Blue with Cyan highlights.</p>
+    </div>
+    <div class="voice-card">
+      <h3>Agent Manifests</h3>
+      <p>Pure machine-readable. The brand here is the schema itself: clean, predictable, well-documented YAML and JSON.</p>
+    </div>
+  </div>
+</section>
+
+<div class="footer">
+  UAP Brand Guidelines v1.0 — The Gateway Layer<br>
+  <span style="color: var(--gateway-blue);">Unified Agent Protocol</span> · Infrastructure for the Autonomous Economy
+</div>
+
+</body>
+</html>
